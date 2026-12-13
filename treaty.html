@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunflowers &amp; Your Song · Tia</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="stylesheet" href="tia-style.css" />
+</head>
+
+<body>
+  <div id="sunflower-layer" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="chapter-bar">
+      <span class="chapter-name">for tia · 5 of 5</span>
+      <nav class="chapter-links" aria-label="Pages">
+        <a href="index.html">1</a>
+        <a href="evidence.html">2</a>
+        <a href="court.html">3</a>
+        <a href="promises.html">4</a>
+        <a href="treaty.html" class="current">5</a>
+      </nav>
+    </header>
+
+    <h1 style="font-size: clamp(2rem, 4.4vw, 2.7rem); margin-bottom: 10px;">
+      For Tia, with sunflowers.
+    </h1>
+    <p style="color: var(--ink-soft); margin-top: 0;">
+      Press play on the song I picked for you while sunflowers pop up around the screen. Claim your coupons below whenever you're ready.
+    </p>
+
+    <!-- Ready-to-Play Maroon Turntable (Drop song.mp3 in this folder) -->
+    <section class="turntable-box">
+      <div class="turntable-flex">
+        <div class="vinyl" id="vinyl-disc" aria-hidden="true">
+          <div class="vinyl-spindle"></div>
+        </div>
+
+        <div class="player-fields">
+          <div class="mono" style="font-size: 0.74rem; color: #f5b82e; margin-bottom: 6px;">
+            A SONG FOR TIA
+          </div>
+          <div style="font-size: 1.05rem; font-weight: 600; margin-bottom: 8px;">
+            Hit play and watch the sunflowers bloom
+          </div>
+
+          <audio id="her-audio" controls preload="metadata" style="width: 100%; margin: 6px 0 12px;"></audio>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <button type="button" class="upload-btn" id="play-song-btn">
+              Play song
+            </button>
+
+            <button type="button" class="btn btn-paper" id="pop-sunflowers-btn"
+              style="padding: 9px 16px; font-size: 0.88rem;">
+              Pop more sunflowers
+            </button>
+          </div>
+
+          <div id="song-status" style="font-size: 0.82rem; color: #f0d7dc; margin-top: 10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Printed Peace Treaty Recap -->
+    <section class="treaty-sheet">
+      <div
+        style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; border-bottom: 1.5px solid var(--ink); padding-bottom: 10px; margin-bottom: 14px;">
+        <div>
+          <div class="mono" style="font-size: 0.75rem; color: var(--ink-soft);">PEACE DEAL RECAP FOR TIA</div>
+          <h2 style="margin-bottom: 0; font-size: 1.45rem;">What I owe you</h2>
+        </div>
+        <span class="stamp-mark" id="treaty-stamp">FORGIVEN ✓</span>
+      </div>
+
+      <p style="margin-top: 0;">
+        After <span id="dodge-summary" class="mono">0</span> dodged No clicks, an anger level of <span
+          id="anger-summary" class="mono">65%</span>, and <strong id="oreo-summary" class="mono">3</strong> Oreos on my
+        tab, I owe Tia:
+      </p>
+
+      <ul id="punishment-list" style="padding-left: 20px; margin: 12px 0;"></ul>
+
+      <div id="roast-box"
+        style="margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--rule-strong);">
+        <strong style="font-size: 0.92rem;">Your extra demands &amp; note:</strong>
+        <p id="roast-text" class="hand" style="font-size: 1.45rem; color: var(--maroon); margin: 4px 0 0;"></p>
+      </div>
+    </section>
+
+    <h2 style="font-size: 1.35rem; margin-bottom: 6px;">Tap to claim these anytime</h2>
+    <div class="coupon-strip" id="coupon-grid">
+      <button type="button" class="ticket" data-coupon="oreos">
+        <span class="ticket-label">COUPON 01 · TAP TO CLAIM</span>
+        <strong>Emergency Oreo stash or Oreo shake</strong>
+        <div style="font-size: 0.86rem; color: var(--ink-soft); margin-top: 4px;">
+          Double-Stuf, Golden, whatever pack you want.
+        </div>
+      </button>
+
+      <button type="button" class="ticket" data-coupon="sunflowers">
+        <span class="ticket-label">COUPON 02 · TAP TO CLAIM</span>
+        <strong>Real sunflowers + date night</strong>
+        <div style="font-size: 0.86rem; color: var(--ink-soft); margin-top: 4px;">
+          Phone away, sunflowers in hand, your pick of food.
+        </div>
+      </button>
+
+      <button type="button" class="ticket" data-coupon="cuddles">
+        <span class="ticket-label">COUPON 03 · TAP TO CLAIM</span>
+        <strong>Unlimited forehead kisses</strong>
+        <div style="font-size: 0.86rem; color: var(--ink-soft); margin-top: 4px;">
+          Plus a full 30-minute back rub, no complaining.
+        </div>
+      </button>
+
+      <button type="button" class="ticket" data-coupon="wildcard">
+        <span class="ticket-label">COUPON 04 · TAP TO CLAIM</span>
+        <strong>Automatic "Tia is right" pass</strong>
+        <div style="font-size: 0.86rem; color: var(--ink-soft); margin-top: 4px;">
+          Use this in any minor argument and I surrender immediately.
+        </div>
+      </button>
+    </div>
+
+    <div style="text-align: center; margin-top: 18px;">
+      <button type="button" class="btn btn-maroon" id="seal-btn" style="font-size: 1.04rem; padding: 15px 30px;">
+        Seal the peace deal &amp; forgive me?
+      </button>
+    </div>
+
+    <!-- Closing Letter Animation + Reset / Continue Options -->
+    <section class="sealed-stage" id="sealed-stage" aria-live="polite">
+      <div class="closing-envelope" id="closing-envelope">
+        <div class="closing-letter">
+          <div class="hand" style="font-size: 1.3rem; color: var(--maroon);">for tia</div>
+          <div class="mono" style="font-size: 0.72rem; color: var(--ink-soft);">PEACE DEAL SEALED ✓</div>
+        </div>
+        <div class="closing-pocket"></div>
+        <div class="closing-flap"></div>
+        <div class="closing-wax-seal">T</div>
+      </div>
+
+      <p id="final-msg" class="hand" style="font-size: 1.7rem; color: var(--maroon); margin: 8px 0 6px;">
+        Sealed! Thank you, Tia. Sending you real sunflowers and Oreos next.
+      </p>
+      <p style="color: var(--ink-soft); font-size: 0.92rem; margin: 0;">
+        Your choices are saved here. You can keep viewing them as they are, or reset everything to start fresh.
+      </p>
+
+      <div class="sealed-actions">
+        <button type="button" class="btn btn-maroon" id="reset-all-btn">
+          Start again (reset choices)
+        </button>
+        <a href="index.html" class="btn btn-paper">
+          Continue &amp; view from page 1
+        </a>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <a href="promises.html" class="btn btn-link">Back to letter</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
+        <a href="index.html" class="btn btn-link">Continue from page 1</a>
+        <button type="button" class="btn btn-paper" id="footer-reset-btn" style="padding: 9px 16px; font-size: 0.88rem;">
+          Reset all choices
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const state = loadState();
+      const dodgeSummary = document.getElementById('dodge-summary');
+      const angerSummary = document.getElementById('anger-summary');
+      const oreoSummary = document.getElementById('oreo-summary');
+      const punishmentList = document.getElementById('punishment-list');
+      const roastText = document.getElementById('roast-text');
+      const treatyStamp = document.getElementById('treaty-stamp');
+      const sealBtn = document.getElementById('seal-btn');
+      const sealedStage = document.getElementById('sealed-stage');
+      const closingEnvelope = document.getElementById('closing-envelope');
+
+      const sunflowerLayer = document.getElementById('sunflower-layer');
+      const MAX_SUNFLOWERS = 30;
+
+      function createSunflowerSVG() {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 100 100');
+        svg.setAttribute('width', '100%');
+        svg.setAttribute('height', '100%');
+
+        const petalGroup = document.createElementNS(ns, 'g');
+        const petalCount = 13;
+        for (let i = 0; i < petalCount; i++) {
+          const angle = (360 / petalCount) * i;
+          const petal = document.createElementNS(ns, 'ellipse');
+          petal.setAttribute('cx', '50');
+          petal.setAttribute('cy', '19');
+          petal.setAttribute('rx', '7.2');
+          petal.setAttribute('ry', '17');
+          petal.setAttribute('fill', i % 2 === 0 ? '#F5B82E' : '#E59A0C');
+          petal.setAttribute('stroke', '#3A1F04');
+          petal.setAttribute('stroke-width', '1.4');
+          petal.setAttribute('transform', `rotate(${angle} 50 50)`);
+          petalGroup.appendChild(petal);
+        }
+        svg.appendChild(petalGroup);
+
+        const center = document.createElementNS(ns, 'circle');
+        center.setAttribute('cx', '50');
+        center.setAttribute('cy', '50');
+        center.setAttribute('r', '16');
+        center.setAttribute('fill', '#3B1E08');
+        center.setAttribute('stroke', '#1F1416');
+        center.setAttribute('stroke-width', '2');
+        svg.appendChild(center);
+
+        return svg;
+      }
+
+      function popSunflower(preferEdges = true) {
+        if (sunflowerLayer.children.length >= MAX_SUNFLOWERS) {
+          sunflowerLayer.removeChild(sunflowerLayer.firstElementChild);
+        }
+
+        const el = document.createElement('div');
+        el.className = 'popping-sunflower';
+        const size = 44 + Math.random() * 34;
+        el.style.width = `${Math.round(size)}px`;
+        el.style.height = `${Math.round(size)}px`;
+
+        let leftPct;
+        if (preferEdges && window.innerWidth > 860) {
+          leftPct = Math.random() < 0.5 ? 2 + Math.random() * 14 : 82 + Math.random() * 14;
+        } else {
+          leftPct = 3 + Math.random() * 88;
+        }
+        const topPct = 6 + Math.random() * 84;
+
+        el.style.left = `${leftPct.toFixed(1)}%`;
+        el.style.top = `${topPct.toFixed(1)}%`;
+        el.appendChild(createSunflowerSVG());
+        sunflowerLayer.appendChild(el);
+      }
+
+      function burstSunflowers(count = 8) {
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => popSunflower(i % 3 !== 0), i * 110);
+        }
+      }
+
+      burstSunflowers(10);
+      setInterval(() => {
+        if (!document.hidden) {
+          popSunflower(true);
+        }
+      }, 2800);
+
+      document.getElementById('pop-sunflowers-btn').addEventListener('click', () => {
+        burstSunflowers(7);
+      });
+
+      // Recap values from previous slides
+      dodgeSummary.textContent = String(state.noDodges || 0);
+      angerSummary.textContent = `${state.angerLevel ?? 65}%`;
+      oreoSummary.textContent = String(state.oreosOffered || 3);
+
+      const items =
+        state.punishments && state.punishments.length > 0
+          ? state.punishments
+          : ['Oreo restock and extra hugs'];
+
+      items.forEach((item) => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        punishmentList.appendChild(li);
+      });
+
+      if (state.roastNote && state.roastNote.trim()) {
+        roastText.textContent = `"${state.roastNote.trim()}"`;
+      } else {
+        roastText.textContent = 'No extra demands typed on page 3 (you can still go back and add some!).';
+        roastText.style.color = 'var(--ink-soft)';
+        roastText.style.fontSize = '1.2rem';
+      }
+
+      // Coupons
+      const couponEls = Array.from(document.querySelectorAll('.ticket'));
+      let claimedSet = new Set(state.claimedCoupons || []);
+
+      function renderCoupons() {
+        couponEls.forEach((el) => {
+          const id = el.dataset.coupon;
+          const isClaimed = claimedSet.has(id);
+          el.classList.toggle('claimed', isClaimed);
+          const tag = el.querySelector('.ticket-label');
+          const num = tag.textContent.split('·')[0].trim();
+          tag.textContent = isClaimed ? `${num} · CLAIMED ✓` : `${num} · TAP TO CLAIM`;
+        });
+      }
+
+      renderCoupons();
+
+      couponEls.forEach((el) => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.coupon;
+          if (claimedSet.has(id)) {
+            claimedSet.delete(id);
+          } else {
+            claimedSet.add(id);
+          }
+          saveState({ claimedCoupons: Array.from(claimedSet) });
+          renderCoupons();
+        });
+      });
+
+      // Ready-to-play audio (no upload UI)
+      const audioEl = document.getElementById('her-audio');
+      const vinylDisc = document.getElementById('vinyl-disc');
+      const playSongBtn = document.getElementById('play-song-btn');
+      const songStatus = document.getElementById('song-status');
+
+      const songPath = (typeof DEFAULT_SONG_FILE === 'string' && DEFAULT_SONG_FILE.trim())
+        ? DEFAULT_SONG_FILE.trim()
+        : 'song.m4a';
+      audioEl.src = songPath;
+      audioEl.load();
+
+      audioEl.addEventListener('play', () => {
+        vinylDisc.classList.add('spinning');
+        playSongBtn.textContent = 'Pause song';
+        burstSunflowers(5);
+        if (window.bgMusic) window.bgMusic.pauseForMainSong();
+      });
+
+      audioEl.addEventListener('pause', () => {
+        vinylDisc.classList.remove('spinning');
+        playSongBtn.textContent = 'Play song';
+        if (window.bgMusic) window.bgMusic.resumeAfterMainSong();
+      });
+
+      audioEl.addEventListener('ended', () => {
+        vinylDisc.classList.remove('spinning');
+        playSongBtn.textContent = 'Play song again';
+        if (window.bgMusic) window.bgMusic.resumeAfterMainSong();
+      });
+
+      audioEl.addEventListener('error', () => {
+        songStatus.textContent = `Audio file "${songPath}" not added yet. Place "${songPath}" in this folder before uploading to GitHub.`;
+      });
+
+      playSongBtn.addEventListener('click', () => {
+        if (audioEl.paused) {
+          audioEl.play().catch(() => {
+            songStatus.textContent = `Could not play "${songPath}" yet. Make sure "${songPath}" is in the folder.`;
+          });
+        } else {
+          audioEl.pause();
+        }
+      });
+
+      // Seal Peace Deal -> Sound Effect + Closing Letter Animation
+      function applySignedUI(animate) {
+        treatyStamp.classList.add('stamped');
+        sealBtn.textContent = 'Peace deal sealed ✓';
+        sealedStage.classList.add('visible');
+
+        closingEnvelope.classList.remove('closing-stage-animate', 'closing-stage-instant');
+        void closingEnvelope.offsetWidth;
+
+        if (animate) {
+          closingEnvelope.classList.add('closing-stage-animate');
+          playCelebrationSound();
+          launchConfetti(2800);
+          burstSunflowers(10);
+          sealedStage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          closingEnvelope.classList.add('closing-stage-instant');
+        }
+      }
+
+      if (state.treatySigned) {
+        applySignedUI(false);
+      }
+
+      sealBtn.addEventListener('click', () => {
+        saveState({ treatySigned: true });
+        applySignedUI(true);
+      });
+
+      function handleReset() {
+        resetState();
+        window.location.href = 'index.html';
+      }
+
+      document.getElementById('reset-all-btn').addEventListener('click', handleReset);
+      document.getElementById('footer-reset-btn').addEventListener('click', handleReset);
+    })();
+  </script>
+</body>
+
+</html>

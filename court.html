@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Demands · Tia</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="stylesheet" href="tia-style.css" />
+</head>
+
+<body>
+  <main class="wrap">
+    <header class="chapter-bar">
+      <span class="chapter-name">for tia · 3 of 5</span>
+      <nav class="chapter-links" aria-label="Pages">
+        <a href="index.html">1</a>
+        <a href="evidence.html">2</a>
+        <a href="court.html" class="current">3</a>
+        <a href="promises.html">4</a>
+        <a href="treaty.html">5</a>
+      </nav>
+    </header>
+
+    <h1 style="font-size: clamp(1.9rem, 4vw, 2.5rem); margin-bottom: 8px;">
+      Alright My Baby now its your, your turn.
+    </h1>
+    <p style="color: var(--ink-soft); margin-top: 0;">
+      Check off whatever you want me to do to make it up to you. Everything you pick gets copied onto the last page.
+    </p>
+
+    <div class="order-slip" id="punishment-grid">
+      <div class="slip-header">
+        <strong>TIA'S DEMAND SLIP</strong>
+        <span class="mono" style="font-size: 0.8rem; color: var(--ink-soft);">TICK ALL THAT APPLY</span>
+      </div>
+
+      <label class="slip-item">
+        <input type="checkbox" value="Oreo restock and Waffles and anythinggg else you want." />
+        <span>Oreo restock and Waffles and anythinggg else you want.</span>
+      </label>
+
+      <label class="slip-item">
+        <input type="checkbox" value="30 minutes of cuddles and kisses on demand" />
+        <span>30 minutes of cuddles and kisses on demand</span>
+      </label>
+
+      <label class="slip-item">
+        <input type="checkbox" value="Let you vent while I just listen without trying to 'fix' it" />
+        <span>Let you vent while I just listen without trying to "fix" it</span>
+      </label>
+
+      <label class="slip-item">
+        <input type="checkbox" value="Let you smack my ass without protesting (once only)" />
+        <span>Let you smack my ass without protesting (once only)</span>
+      </label>
+
+      <label class="slip-item">
+        <input type="checkbox" value="Dance for you kaan dhore (one time offer)" />
+        <span>Dance for you kaan dhore (one time offer)</span>
+      </label>
+
+      <label class="slip-item">
+        <input type="checkbox" value="Have 'ummmm' wid you hehehhehehe" />
+        <span>Have "ummmm" wid you hehehhehehe</span>
+      </label>
+    </div>
+
+    <div class="range-row">
+      <div class="plain-bar-head">
+        <span><strong>How mad are you right now?</strong></span>
+        <span class="mono" id="anger-pct">65%</span>
+      </div>
+      <input type="range" id="anger-slider" min="0" max="100" value="65" />
+      <div id="anger-status" class="hand" style="font-size: 1.42rem; color: var(--maroon); margin-top: 8px;">
+        Still annoyed, though the maroon theme helps a tiny bit
+      </div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <label for="roast-input" style="display: block; font-weight: 600; margin-bottom: 8px;">
+        Any other demands or things you want to tell me? (optional)
+      </label>
+      <textarea
+        id="roast-input"
+        class="notes-textarea"
+        placeholder="Type any extra demands for me, tell me why I was being annoying, or tell me what snacks to bring..."
+      ></textarea>
+    </div>
+
+    <footer class="page-footer">
+      <a href="evidence.html" class="btn btn-link">Back</a>
+      <a href="promises.html" id="to-promises" class="btn btn-maroon">Next: read my letter →</a>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const state = loadState();
+      const checkboxes = Array.from(document.querySelectorAll('#punishment-grid input[type="checkbox"]'));
+      const angerSlider = document.getElementById('anger-slider');
+      const angerPct = document.getElementById('anger-pct');
+      const angerStatus = document.getElementById('anger-status');
+      const roastInput = document.getElementById('roast-input');
+
+      function syncOptionVisuals() {
+        checkboxes.forEach((cb) => {
+          cb.closest('.slip-item').classList.toggle('checked', cb.checked);
+        });
+      }
+
+      function updateAngerLabel(val) {
+        angerPct.textContent = `${val}%`;
+        if (val <= 15) {
+          angerStatus.textContent = 'Pretty much over it, just here for the Oreos';
+        } else if (val <= 40) {
+          angerStatus.textContent = 'A little annoyed, still expecting snacks';
+        } else if (val <= 70) {
+          angerStatus.textContent = 'Still mad, though trying not to smile';
+        } else if (val <= 90) {
+          angerStatus.textContent = 'Very mad. Keep groveling.';
+        } else {
+          angerStatus.textContent = 'Maximum mad. Double the Oreos right now.';
+        }
+      }
+
+      checkboxes.forEach((cb) => {
+        cb.checked = state.punishments.includes(cb.value);
+      });
+      syncOptionVisuals();
+
+      angerSlider.value = state.angerLevel;
+      updateAngerLabel(Number(state.angerLevel));
+      roastInput.value = state.roastNote || '';
+
+      function persistCourtState() {
+        const selected = checkboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+        saveState({
+          punishments: selected,
+          angerLevel: Number(angerSlider.value),
+          roastNote: roastInput.value.trim()
+        });
+      }
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          syncOptionVisuals();
+          persistCourtState();
+        });
+      });
+
+      angerSlider.addEventListener('input', () => {
+        updateAngerLabel(Number(angerSlider.value));
+        persistCourtState();
+      });
+      angerSlider.addEventListener('change', () => {
+        updateAngerLabel(Number(angerSlider.value));
+        persistCourtState();
+      });
+
+      roastInput.addEventListener('input', persistCourtState);
+      document.getElementById('to-promises').addEventListener('click', persistCourtState);
+    })();
+  </script>
+</body>
+
+</html>

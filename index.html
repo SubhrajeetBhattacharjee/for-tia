@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tia, please forgive me?</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="stylesheet" href="tia-style.css" />
+</head>
+
+<body>
+  <main class="wrap">
+    <header class="chapter-bar">
+      <span class="chapter-name">for tia · 1 of 5</span>
+      <nav class="chapter-links" aria-label="Pages">
+        <a href="index.html" class="current">1</a>
+        <a href="evidence.html">2</a>
+        <a href="court.html">3</a>
+        <a href="promises.html">4</a>
+        <a href="treaty.html">5</a>
+      </nav>
+    </header>
+
+    <section class="front-stage">
+      <div class="front-grid">
+        <div>
+          <h1 style="font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 14px;">
+            Umm hiii babu, i cometh thee to ask for forgivness
+          </h1>
+          <p style="color: var(--ink-soft); font-size: 1.06rem; max-width: 48ch; margin-top: 0;">
+            I know i have messed up a lottt of times and i just wanted to make this for you so that u feel a bit better,
+            idk if this helps
+          </p>
+
+          <p class="margin-note" id="plea-bubble">
+            So will you forgive me?
+          </p>
+
+          <div class="ask-buttons">
+            <button type="button" class="btn btn-maroon" id="yes-btn">
+              Okay, I'll hear you out
+            </button>
+            <button type="button" class="btn btn-paper" id="no-btn">
+              No
+            </button>
+          </div>
+
+          <div class="dodge-line" id="dodge-counter" aria-live="polite"></div>
+        </div>
+
+        <div class="sketch-frame" id="mascot-wrap">
+          <img src="puppy.jpg" alt="Pleading puppy"
+            style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const yesBtn = document.getElementById('yes-btn');
+      const noBtn = document.getElementById('no-btn');
+      const pleaBubble = document.getElementById('plea-bubble');
+      const dodgeCounter = document.getElementById('dodge-counter');
+      const mascotWrap = document.getElementById('mascot-wrap');
+
+      let dodgeCount = 0;
+
+      const noLabels = [
+        'No',
+        'Nope',
+        'Too slow',
+        'Missed again',
+        'Not here either',
+        'Stop chasing me',
+        'Please Tia',
+        'Still no',
+        'Okay fine, cardio time',
+        'Press the maroon one'
+      ];
+
+      const pleas = [
+        'Wait, your cursor went straight for No?',
+        'Hey, stop chasing it. I actually brought Oreos.',
+        'There are sunflowers on the last page too, just saying.',
+        'Look at those puppy eyes staring at you. How are you still hitting No?',
+        'Okay your cursor speed is scary, still not letting you click it.',
+        'At this point the No button is fighting for its life.',
+        'Just click the maroon button, Tia. Please?'
+      ];
+
+      function moveNoButton(pointerX, pointerY) {
+        dodgeCount += 1;
+        saveState({ noDodges: dodgeCount });
+        playNoHoverSound();
+
+        noBtn.textContent = noLabels[Math.min(dodgeCount, noLabels.length - 1)];
+        pleaBubble.textContent = pleas[Math.min(dodgeCount - 1, pleas.length - 1)];
+        dodgeCounter.textContent = `No clicks dodged: ${dodgeCount}`;
+
+        mascotWrap.classList.remove('shake');
+        void mascotWrap.offsetWidth;
+        mascotWrap.classList.add('shake');
+
+        const yesScale = Math.min(1 + dodgeCount * 0.035, 1.24);
+        yesBtn.style.transform = `scale(${yesScale})`;
+
+        noBtn.classList.add('runaway');
+        const btnRect = noBtn.getBoundingClientRect();
+        const yesRect = yesBtn.getBoundingClientRect();
+
+        const pad = 20;
+        const maxX = Math.max(pad, window.innerWidth - btnRect.width - pad);
+        const maxY = Math.max(pad, window.innerHeight - btnRect.height - pad);
+
+        let nextX = pad;
+        let nextY = pad;
+        let bestDist = -1;
+
+        for (let attempt = 0; attempt < 30; attempt++) {
+          const candidateX = pad + Math.random() * (maxX - pad);
+          const candidateY = pad + Math.random() * (maxY - pad);
+
+          const centerX = candidateX + btnRect.width / 2;
+          const centerY = candidateY + btnRect.height / 2;
+
+          const distFromPointer =
+            typeof pointerX === 'number' && typeof pointerY === 'number'
+              ? Math.hypot(centerX - pointerX, centerY - pointerY)
+              : 999;
+
+          const overlapsYes =
+            candidateX < yesRect.right + 18 &&
+            candidateX + btnRect.width > yesRect.left - 18 &&
+            candidateY < yesRect.bottom + 18 &&
+            candidateY + btnRect.height > yesRect.top - 18;
+
+          if (!overlapsYes && distFromPointer > bestDist) {
+            bestDist = distFromPointer;
+            nextX = candidateX;
+            nextY = candidateY;
+          }
+
+          if (distFromPointer > 180 && !overlapsYes) {
+            break;
+          }
+        }
+
+        noBtn.style.left = `${Math.round(nextX)}px`;
+        noBtn.style.top = `${Math.round(nextY)}px`;
+      }
+
+      noBtn.addEventListener('pointerenter', function (e) {
+        moveNoButton(e.clientX, e.clientY);
+      });
+
+      noBtn.addEventListener('touchstart', function (e) {
+        e.preventDefault();
+        const touch = e.touches && e.touches[0];
+        moveNoButton(touch ? touch.clientX : undefined, touch ? touch.clientY : undefined);
+      }, { passive: false });
+
+      noBtn.addEventListener('focus', function () {
+        moveNoButton();
+        yesBtn.focus();
+      });
+
+      noBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        moveNoButton(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('resize', function () {
+        if (!noBtn.classList.contains('runaway')) return;
+        const rect = noBtn.getBoundingClientRect();
+        const clampedLeft = Math.min(Math.max(16, rect.left), window.innerWidth - rect.width - 16);
+        const clampedTop = Math.min(Math.max(16, rect.top), window.innerHeight - rect.height - 16);
+        noBtn.style.left = `${Math.round(clampedLeft)}px`;
+        noBtn.style.top = `${Math.round(clampedTop)}px`;
+      });
+
+      yesBtn.addEventListener('click', function () {
+        saveState({ forgaveOnPage1: true, noDodges: dodgeCount });
+        yesBtn.disabled = true;
+        yesBtn.textContent = 'Thank you...';
+        launchConfetti(850);
+        playCelebrationSound(function () {
+          window.location.href = 'evidence.html';
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

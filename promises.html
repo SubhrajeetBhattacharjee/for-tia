@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Real Letter · Tia</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="stylesheet" href="tia-style.css" />
+</head>
+
+<body>
+  <main class="wrap">
+    <header class="chapter-bar">
+      <span class="chapter-name">for tia · 4 of 5</span>
+      <nav class="chapter-links" aria-label="Pages">
+        <a href="index.html">1</a>
+        <a href="evidence.html">2</a>
+        <a href="court.html">3</a>
+        <a href="promises.html" class="current">4</a>
+        <a href="treaty.html">5</a>
+      </nav>
+    </header>
+
+    <h1 style="font-size: clamp(1.9rem, 4vw, 2.5rem); margin-bottom: 8px;">
+      Jokes aside for a minute.
+    </h1>
+    <p style="color: var(--ink-soft); margin-top: 0; margin-bottom: 24px;">
+      Making you laugh is great, but I didn't want to skip actually saying I'm sorry properly.
+    </p>
+
+    <button type="button" class="seal-envelope" id="open-envelope-btn">
+      <div class="wax-circle" id="wax-seal">T</div>
+      <div style="font-size: 1.15rem; font-weight: 600;" id="envelope-title">
+        Tap to open my letter
+      </div>
+      <div style="font-size: 0.85rem; opacity: 0.85; margin-top: 4px;" id="envelope-sub">
+        Makeshift seal
+      </div>
+    </button>
+
+    <!-- Feel free to edit any line below with your own specific words for Tia -->
+    <article class="letter-paper" id="letter-box">
+      <p>Dear Tia,</p>
+      <p>
+        Ok so i have said sorry already like a 1000 times, but incase you didnt catch it am sorry my babyyy (am sorry
+        for
+        saying sorry(sorry for saying sorry to saying sorry(...))) But everything aside i am just glad you feel so much
+        better, i know i can be tough and difficult at times, sometime dumb or incosiderate but baby trust me am trying
+        to fix everything that just is negetive in me so that i can love you sooooo much that I never hurt you this way
+        ever again :(
+      </p>
+      <p>
+        You mean the world to me and i would never do anything to hurt you intentionally, ik i mess up a lot but thats
+        just me trying to fix myself for you, i promise to be a better person for you. You are my sunshine and I will
+        always keep you shining as long as you are wid me (wow ki bollam go)
+      </p>
+      <p>
+        I care so much about you, and from now onwards i promise to hear you out, do what you expect me to do and
+        understand you no matter what. You are my princess and i will treat you like one my babyyy I LOVE YOU SOOO SOO
+        MUCH AND I CANT WAIT TO SPEND THE REST OF MY LIFE WITH YOU :3
+      </p>
+      <p class="hand" style="font-size: 1.6rem; color: var(--maroon); margin-bottom: 0;">
+        Bag's bf
+      </p>
+    </article>
+
+    <h2 style="font-size: 1.35rem; margin: 34px 0 6px;">Little notes for you (tap to flip)</h2>
+    <div class="scraps-row">
+      <button type="button" class="scrap-note" data-flip>
+        <span class="front hand" style="font-size: 1.35rem; color: var(--maroon);">note 1 (tap)</span>
+        <span class="back">Your smile is the best thing ever, please never lose it</span>
+      </button>
+
+      <button type="button" class="scrap-note" data-flip>
+        <span class="front hand" style="font-size: 1.35rem; color: var(--maroon);">note 2 (tap)</span>
+        <span class="back">I promise to love you for the rest of my life hehehe</span>
+      </button>
+
+      <button type="button" class="scrap-note" data-flip>
+        <span class="front hand" style="font-size: 1.35rem; color: var(--maroon);">note 3 (tap)</span>
+        <span class="back">You will always have me, ALWAYS no matter what my baby only one call away</span>
+      </button>
+
+      <button type="button" class="scrap-note" data-flip>
+        <span class="front hand" style="font-size: 1.35rem; color: var(--maroon);">note 4 (tap)</span>
+        <span class="back">Bag is always right no matter what !</span>
+      </button>
+    </div>
+
+    <div style="border-top: 1px solid var(--rule); padding-top: 20px;">
+      <h2 style="font-size: 1.28rem; margin-bottom: 10px;">Three things I'm actually sticking to</h2>
+      <ol style="margin: 0; padding-left: 20px; color: var(--ink-soft);">
+        <li style="margin-bottom: 6px;">Listening first instead of getting defensive when you're upset.</li>
+        <li style="margin-bottom: 6px;">Saying I'm sorry right away when I know I messed up or even when i have not
+          messed up (but not spamming it).</li>
+        <li>Never letting you go to sleep feeling unheard and always doing things immediately instead of keeping you
+          waiting.</li>
+      </ol>
+    </div>
+
+    <footer class="page-footer">
+      <a href="court.html" class="btn btn-link">Back</a>
+      <a href="treaty.html" class="btn btn-maroon">Last page: sunflowers &amp; your song →</a>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const openBtn = document.getElementById('open-envelope-btn');
+      const letterBox = document.getElementById('letter-box');
+      const envTitle = document.getElementById('envelope-title');
+      const envSub = document.getElementById('envelope-sub');
+      const waxSeal = document.getElementById('wax-seal');
+
+      openBtn.addEventListener('click', () => {
+        const isOpen = letterBox.classList.toggle('open');
+        if (isOpen) {
+          envTitle.textContent = 'Letter opened';
+          envSub.textContent = 'Tap again to fold it back';
+          waxSeal.textContent = '✓';
+        } else {
+          envTitle.textContent = 'Tap to open my letter, Tia';
+          envSub.textContent = 'Maroon wax seal';
+          waxSeal.textContent = 'T';
+        }
+      });
+
+      document.querySelectorAll('[data-flip]').forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('flipped');
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
